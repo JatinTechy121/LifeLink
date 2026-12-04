@@ -32,18 +32,17 @@ In critical emergencies, smartphones often fail when seconds matter most—they 
 
 <br>
 
-## Presentation Concept vs. Breadboard Prototype
+## Pitch Concept vs. Breadboard Prototype
 
-Our pitch deck presents the final **SOS Safety Bracelet** form factor. To validate the exact electronics and cellular alert pipeline live before custom PCB miniaturization, we built a **LiPo-powered breadboard demonstration model**:
+In our presentation, we showcase **LifeLink** as an everyday **SOS Safety Bracelet**. To demonstrate and validate the exact electronic architecture and cellular alert pipeline live, we built a **LiPo-powered breadboard prototype**:
 
-| Layer | Target Wearable *(Pitch Deck)* | Live Demonstration Build *(Current)* |
+| Aspect | Pitch Deck Concept | Stage 3 Breadboard Prototype *(This Repository)* |
 | :--- | :--- | :--- |
-| **Form Factor** | Compact wrist-worn bracelet with protective casing | Full-scale breadboard bench setup for live testing |
-| **Controller** | Custom miniaturized microcontroller PCB | `ESP32 Classic` (`ESP32-WROOM-32`) |
-| **4G & GNSS** | Integrated low-profile cellular + GPS module | `Simcom A7672S` (4G LTE + GNSS) |
-| **Firmware Stack** | Embedded C++ cellular & GNSS state machine | Arduino C++ with `TinyGSM` library |
-| **Interface** | Discreet long-press button, LED & haptic motor | Breadboard tactile SOS switch & serial status |
-| **Power** | Slim rechargeable LiPo cell with USB-C charging | Standalone `3.7V LiPo Battery` |
+| **Form Factor** | Wearable SOS Safety Bracelet | Full-scale breadboard bench build for live testing |
+| **Microcontroller** | Wrist-scale embedded controller | `ESP32 Classic` (`ESP32-WROOM-32`) |
+| **4G LTE & GNSS** | Standalone cellular + GPS module | `Simcom A7672S` (4G LTE + GNSS) |
+| **Firmware Stack** | Automated SOS trigger, GPS & alert logic | Arduino C++ with `TinyGSM` library |
+| **Trigger & Power** | Discreet SOS button & portable battery | Tactile breadboard push button powered by a `3.7V LiPo Battery` |
 
 <br>
 
@@ -69,15 +68,15 @@ flowchart LR
 
 ## Setup & Flashing (Arduino IDE)
 
-1. **USB-to-UART Driver:** Install the **Silicon Labs CP210x Universal Windows Driver** (`silabser.inf`) so Windows recognizes the ESP32 Classic COM port.
+1. **External USB-to-UART Driver:** Install the **Silicon Labs CP210x Universal Windows Driver** (`silabser.inf`) so Windows and Arduino IDE recognize the `ESP32 Classic` COM port.
 2. **Board & Library:** Select **`ESP32 Dev Module`** in Arduino IDE and install the **`TinyGSM`** library via Library Manager.
 3. **Configuration:** Open `Firmware/lifelink.ino`, replace the placeholder numbers (`+91XXXXXXXXXX`) in `contacts[]` with local test numbers, and flash at **`115200` baud**.
 
 <br>
 
-## Testing & Development Gallery
+## Working & Testing Gallery
 
-| Session 1 | Session 2 | Session 3 |
+| Team Session 1 | Team Session 2 | Team Session 3 |
 | :---: | :---: | :---: |
 | <img src="Working%20and%20testing%20Photos%20/JPG/JPG1.jpg" width="250"> | <img src="Working%20and%20testing%20Photos%20/JPG/JPG2.jpg" width="250"> | <img src="Working%20and%20testing%20Photos%20/JPG/JPG3.jpg" width="250"> |
 
@@ -88,7 +87,7 @@ flowchart LR
 ```text
 LifeLink/
 ├── Firmware/                         # ESP32 Classic + TinyGSM firmware source code
-├── Working and testing Photos /JPG/  # Prototype hardware & testing documentation
+├── Working and testing Photos /JPG/  # Prototype hardware (Prototype.jpeg) & team photos (JPG1–JPG3)
 └── README.md
 ```
 
@@ -96,12 +95,12 @@ LifeLink/
 
 ## Roadmap
 
-- [x] Configure `ESP32 Classic` (`CP210x` UART) and `Simcom A7672S` at `115200 bps`
+- [x] Configure `ESP32 Classic` (`Silicon Labs CP210x` UART) and `Simcom A7672S` at `115200 bps`
 - [x] Implement simultaneous multi-contact 4G LTE SMS dispatch using `TinyGSM`
-- [x] Assemble standalone LiPo-powered breadboard prototype with tactile SOS switch
+- [x] Assemble standalone `3.7V LiPo`-powered breadboard prototype with tactile SOS switch
 - [ ] Append live GNSS coordinates (`AT+CGNSSINFO`) to the automated SOS payload
 - [ ] Implement recipient acknowledgement check and timed escalation logic
-- [ ] Fabricate custom compact PCB and wrist enclosure
+- [ ] Miniaturize hardware into a wearable bracelet enclosure
 
 <br>
 
